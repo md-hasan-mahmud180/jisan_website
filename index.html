@@ -1,0 +1,294 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>বয়স ও রাশি গণক - জিসান</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=SolaimanLipi&display=swap');
+
+    body {
+      font-family: 'SolaimanLipi', Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f0f8ff;
+      flex-direction: column;
+      padding: 30px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      text-align: center;
+      width: 400px;
+      max-width: 90vw;
+    }
+
+    h2 {
+      font-size: 38px;
+      font-weight: 900;
+      margin-bottom: 35px;
+      letter-spacing: 1.8px;
+      color: #f9d71c;
+      text-shadow: 2px 2px 4px #00000099;
+      user-select: none;
+    }
+
+    input[type="date"] {
+      padding: 15px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 20px;
+      margin-bottom: 30px;
+      width: 100%;
+      box-sizing: border-box;
+      outline: none;
+      transition: box-shadow 0.3s ease;
+      font-family: 'SolaimanLipi', Arial, sans-serif;
+      color: #333;
+    }
+
+    input[type="date"]:focus {
+      box-shadow: 0 0 15px #f9d71c;
+    }
+
+    button {
+      background-color: #f9d71c;
+      border: none;
+      padding: 15px 0;
+      border-radius: 12px;
+      color: #1e3c72;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      box-shadow: 0 5px 15px #c6ac00;
+      user-select: none;
+    }
+
+    button:hover {
+      background-color: #c6ac00;
+      color: #fff;
+      box-shadow: 0 8px 20px #a68a00;
+    }
+
+    /* Result sections */
+    #result {
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 40px;
+      color: #ffd54f;
+      text-shadow: 1px 1px 3px #000000cc;
+      user-select: text;
+      min-height: 50px;
+    }
+
+    #zodiacResult {
+      font-size: 30px;
+      font-weight: 900;
+      margin-top: 20px;
+      color: #ffab00;
+      text-shadow: 2px 2px 5px #000000bb;
+      user-select: text;
+      min-height: 50px;
+    }
+
+    #zodiacDescription {
+      margin-top: 25px;
+      font-size: 18px;
+      line-height: 1.6;
+      font-weight: 500;
+      color: #ffee58;
+      background: rgba(0,0,0,0.15);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 15px #00000099;
+      user-select: text;
+      min-height: 100px;
+    }
+
+    .smiley {
+      font-size: 70px;
+      margin-top: 30px;
+      animation: bounce 1.3s infinite;
+      user-select: none;
+      color: #ffea00;
+      text-shadow: 2px 2px 8px #b38600;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .footer-wrapper {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      width: 100%;
+      max-width: 700px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .footer-text, .extra-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f9d71c;
+      font-family: 'SolaimanLipi', Arial, sans-serif;
+      background: rgba(0,0,0,0.3);
+      padding: 16px 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+      flex: 1 1 300px;
+      min-width: 280px;
+      text-align: center;
+      user-select: none;
+      letter-spacing: 1.2px;
+      line-height: 1.3;
+    }
+
+    .extra-text {
+      font-style: italic;
+      color: #fff176;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>বয়স ও রাশি গণক</h2>
+    <input type="date" id="birthdate" max="" />
+    <button id="calculateBtn">গণনা করো</button>
+
+    <p id="result"></p>
+    <p id="zodiacResult"></p>
+    <p id="zodiacDescription"></p>
+    <div class="smiley" id="smileyFace" style="display:none;">😊</div>
+  </div>
+
+  <div class="footer-wrapper">
+    <div class="footer-text">
+      এই ওয়েবসাইট আমি বানিয়েছি, আমার নাম জিসান, ক্লাস ডিইউ ১০৪।
+    </div>
+    <div class="extra-text">
+      জীবনের প্রতিটি মুহূর্তই মূল্যবান, সময়কে সঠিকভাবে ব্যবহার করুন!
+    </div>
+  </div>
+
+  <script>
+    const birthdateInput = document.getElementById('birthdate');
+    const today = new Date().toISOString().split('T')[0];
+    birthdateInput.max = today;
+
+    const calculateBtn = document.getElementById('calculateBtn');
+    const result = document.getElementById('result');
+    const zodiacResult = document.getElementById('zodiacResult');
+    const zodiacDescription = document.getElementById('zodiacDescription');
+    const smiley = document.getElementById('smileyFace');
+
+    function getZodiac(day, month) {
+      if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "মেষ (Aries)";
+      if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "বৃষ (Taurus)";
+      if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "মিথুন (Gemini)";
+      if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "কর্কট (Cancer)";
+      if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "সিংহ (Leo)";
+      if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "কন্যা (Virgo)";
+      if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "তুলা (Libra)";
+      if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "বৃশ্চিক (Scorpio)";
+      if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "ধনু (Sagittarius)";
+      if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return "মকর (Capricorn)";
+      if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "কুম্ভ (Aquarius)";
+      if ((month == 2 && day >= 19) || (month == 3 && day <= 20)) return "মীন (Pisces)";
+      return "অজানা রাশি";
+    }
+
+    function getZodiacDescription(zodiac) {
+      switch(zodiac) {
+        case "মেষ (Aries)":
+          return "মেষ রাশির মানুষ সাহসী, উদ্যোগী এবং নেতৃত্বদানের ক্ষমতাসম্পন্ন। তারা ঝুঁকি নিতে পছন্দ করে এবং সবসময় নতুন চ্যালেঞ্জের মুখোমুখি হতে উৎসাহী। তাদের উদ্যম ও প্রাণবন্ততা চারপাশের মানুষকে অনুপ্রাণিত করে।";
+        case "বৃষ (Taurus)":
+          return "বৃষ রাশির মানুষ ধৈর্যশীল, নির্ভরযোগ্য ও বাস্তবমুখী। তারা আর্থিক ও বস্তুগত নিরাপত্তাকে গুরুত্ব দেয়। ধীরে ধীরে কিন্তু দৃঢ়পায়ে এগিয়ে যাওয়ার ক্ষমতা তাদের সবচেয়ে বড় শক্তি।";
+        case "মিথুন (Gemini)":
+          return "মিথুন রাশির মানুষ খুব বুদ্ধিমান, কথাবার্তায় পারদর্শী ও বহুমুখী। তারা সহজে পরিবেশের সাথে খাপ খাইয়ে নেয় এবং নতুন বিষয় শিখতে আগ্রহী। মাঝে মাঝে তাদের মনোযোগের অভাব হতে পারে।";
+        case "কর্কট (Cancer)":
+          return "কর্কট রাশির মানুষ আবেগপ্রবণ, যত্নশীল এবং পরিবারের প্রতি নিবেদিত। তারা নিরাপত্তা ও স্নেহের সন্ধানে থাকে এবং খুব বিশ্বাসযোগ্য। তারা কখনও কখনও অতিরিক্ত সংবেদনশীল হতে পারে।";
+        case "সিংহ (Leo)":
+          return "সিংহ রাশির মানুষ আত্মবিশ্বাসী, উদার ও সৃজনশীল। তারা নেতৃত্ব দিতে ভালোবাসে এবং অনেক সময় চারপাশের মানুষের দৃষ্টি আকর্ষণ করে। তাদের হাসি ও প্রাণবন্ততা পরিবেশকে উজ্জ্বল করে।";
+        case "কন্যা (Virgo)":
+          return "কন্যা রাশির মানুষ বিশ্লেষণাত্মক, পরিশ্রমী ও নিয়মপ্রিয়। তারা সবকিছুতে নিখুঁততা পছন্দ করে এবং সমস্যা সমাধানে দক্ষ। তাদের সতর্কতা অনেক সময় তাদের সাফল্যের চাবিকাঠি।";
+        case "তুলা (Libra)":
+          return "তুলা রাশির মানুষ ন্যায্যবাদী, সামাজিক ও ভারসাম্যপূর্ণ। তারা শান্তি ও সৌন্দর্যের প্রতি আকৃষ্ট এবং বিভিন্ন মানুষের সাথে মিলেমিশে চলতে সক্ষম। তারা ভালো সমঝোতা করতে পারে।";
+        case "বৃশ্চিক (Scorpio)":
+          return "বৃশ্চিক রাশির মানুষ প্রবল ইচ্ছাশক্তি, রহস্যময় ও গভীর চিন্তাশীল। তারা লক্ষ্যপ্রণোদিত এবং একবার কিছু ঠিক করলে তা অর্জনে দৃঢ়প্রতিজ্ঞ। তাদের আবেগ অনেক সময় খুব গভীর ও জটিল।";
+        case "ধনু (Sagittarius)":
+          return "ধনু রাশির মানুষ মুক্তচিন্তা, অভিযাত্রী ও হাসিখুশি। তারা নতুন জায়গা ও জ্ঞান আহরণের জন্য সবসময় আগ্রহী এবং স্বাধীনচেতা। তাদের দার্শনিক চিন্তা জীবনকে অর্থপূর্ণ করে।";
+        case "মকর (Capricorn)":
+          return "মকর রাশির মানুষ পরিশ্রমী, ধৈর্যশীল ও দায়িত্ববান। তারা লক্ষ্যনিষ্ঠ ও সংযমী। তাদের পরিকল্পনা ও কঠোর পরিশ্রম তাদের সফলতার চাবিকাঠি।";
+        case "কুম্ভ (Aquarius)":
+          return "কুম্ভ রাশির মানুষ উদ্ভাবনী, মানবতাবাদী ও স্বাধীনচেতা। তারা বন্ধুপ্রিয় এবং সমাজে ইতিবাচক পরিবর্তনের পক্ষপাতী। তাদের চিন্তা অনেক সময় অপ্রচলিত ও সৃজনশীল।";
+        case "মীন (Pisces)":
+          return "মীন রাশির মানুষ সৃজনশীল, সংবেদনশীল ও সহানুভূতিশীল। তারা স্বপ্নময় এবং মানুষের কষ্ট বোঝার ক্ষমতা রাখে। তাদের নম্রতা ও দয়া তাদের প্রধান বৈশিষ্ট্য।";
+        default:
+          return "দুঃখিত, রাশির বর্ণনা পাওয়া যায়নি।";
+      }
+    }
+
+    calculateBtn.addEventListener('click', () => {
+      const birthdateStr = birthdateInput.value;
+      smiley.style.display = 'none';
+      result.textContent = '';
+      zodiacResult.textContent = '';
+      zodiacDescription.textContent = '';
+
+      if (!birthdateStr) {
+        result.textContent = "অনুগ্রহ করে আপনার জন্ম তারিখ নির্বাচন করুন।";
+        return;
+      }
+
+      const birthDate = new Date(birthdateStr);
+      const now = new Date();
+
+      if (birthDate > now) {
+        result.textContent = "জন্ম তারিখ আজকের তারিখের পর হতে পারে না।";
+        return;
+      }
+
+      let years = now.getFullYear() - birthDate.getFullYear();
+      let months = now.getMonth() - birthDate.getMonth();
+      let days = now.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      result.textContent = `আপনার বয়স: ${years} বছর, ${months} মাস, এবং ${days} দিন।`;
+
+      const day = birthDate.getDate();
+      const month = birthDate.getMonth() + 1;
+
+      const zodiacSign = getZodiac(day, month);
+      zodiacResult.textContent = `আপনার রাশি: ${zodiacSign}`;
+
+      const description = getZodiacDescription(zodiacSign);
+      zodiacDescription.textContent = description;
+
+      smiley.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
+
